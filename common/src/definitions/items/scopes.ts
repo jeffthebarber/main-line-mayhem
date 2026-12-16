@@ -8,7 +8,7 @@ export interface ScopeDefinition extends ItemDefinition {
 }
 
 export const Scopes = new ObjectDefinitions<ScopeDefinition>(([
-    ["1x", 70, true],
+    ["1x", 48, true],
     ["2x", 100, true],
     ["4x", 130],
     ["8x", 160],
