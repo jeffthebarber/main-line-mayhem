@@ -1,0 +1,44 @@
+{
+  "name": "main-line-mayhem",
+  "version": "0.1.0",
+  "description": "A Bryn Mawr battle royale with barbershop gear. Grab a spray bottle, beat the gas, be the last one standing.",
+  "scripts": {
+    "packSource": "tar --exclude=node_modules --exclude=dist --exclude=.git --exclude=.spritesheet-cache --exclude=config.json --exclude=source.tar.gz -czf /tmp/mlm-source.tar.gz . && mv /tmp/mlm-source.tar.gz client/public/source.tar.gz",
+    "build:client": "bun packSource && cd client && bun build:client",
+    "start": "cd server && bun host.ts",
+    "start:matches": "cd server && bun .",
+    "dev": "bun -F '*' dev",
+    "dev:client": "cd client && bun dev",
+    "dev:server": "cd server && bun dev",
+    "dev:test": "cd tests && bun stressTest",
+    "watch:server": "cd server && bunx --bun tsc --noEmit --watch",
+    "updateConfigSchema": "cd server && bun updateConfigSchema",
+    "lint": "bunx --bun biome lint --fix",
+    "lint:check": "bunx --bun biome lint",
+    "validateDefinitions": "cd tests && bun validateDefinitions",
+    "validateSvgs": "cd tests && bun validateSvgs",
+    "fullReinstall": "rm -r bun.lock node_modules server/node_modules && bun install",
+    "fullReinstallWin": "del /f /s /q bun.lock node_modules\\* server\\node_modules\\* & bun install"
+  },
+  "keywords": [
+    "bun",
+    "typescript",
+    "battle-royale",
+    "io-game",
+    "pixijs"
+  ],
+  "license": "GPL-3.0",
+  "devDependencies": {
+    "@biomejs/biome": "2.2.4",
+    "@types/node": "^22.20.1",
+    "typescript": "^5.9.3"
+  },
+  "workspaces": ["client", "common", "server", "tests"],
+  "trustedDependencies": [
+    "@parcel/watcher",
+    "@swc/core",
+    "esbuild",
+    "spritesheetc",
+    "unrs-resolver"
+  ]
+}

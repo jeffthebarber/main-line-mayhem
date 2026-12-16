@@ -1,0 +1,2 @@
+# Main Line Mayhem uses the normal art set (which pulls in shared.txt)
+public/img/game/manifests/normal.txt

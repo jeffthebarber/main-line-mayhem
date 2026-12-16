@@ -1,0 +1,6 @@
+node_modules
+.git
+**/dist
+**/.spritesheet-cache
+server/config.json
+client/public/source.tar.gz
